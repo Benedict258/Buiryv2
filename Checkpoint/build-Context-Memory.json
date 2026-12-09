@@ -26,56 +26,202 @@
     ]
   },
   "tech_stack": {
-    "languages": ["TypeScript (strict, ESM)", "SQL (Postgres migrations)", "Shell", "Terraform"],
-    "frameworks": ["pnpm workspace", "Hono", "React 18 + Vite", "@modelcontextprotocol/sdk", "vitest"],
-    "databases": ["PostgreSQL 16 with row-level security", "PGlite (tests)"],
-    "hosting": ["None deployed", "Designed: Oracle Cloud single VM (infra/oracle)", "Designed: AWS via Terraform (infra/aws)", "Guide: Render"],
-    "services": ["Walrus Memory relayer", "Tatum Sui gRPC gateway", "SMTP (not chosen)", "GitHub and Google OAuth (not registered)"]
+    "languages": [
+      "TypeScript (strict, ESM)",
+      "SQL (Postgres migrations)",
+      "Shell",
+      "Terraform"
+    ],
+    "frameworks": [
+      "pnpm workspace",
+      "Hono",
+      "React 18 + Vite",
+      "@modelcontextprotocol/sdk",
+      "vitest"
+    ],
+    "databases": [
+      "PostgreSQL 16 with row-level security",
+      "PGlite (tests)"
+    ],
+    "hosting": [
+      "None deployed",
+      "Designed: Oracle Cloud single VM (infra/oracle)",
+      "Designed: AWS via Terraform (infra/aws)",
+      "Guide: Render"
+    ],
+    "services": [
+      "Walrus Memory relayer",
+      "Tatum Sui gRPC gateway",
+      "SMTP (not chosen)",
+      "GitHub and Google OAuth (not registered)"
+    ]
   },
   "commands": {
-    "install": { "cmd": "pnpm install", "status": "unverified" },
-    "run": { "cmd": "pnpm tsx packages/worker/src/bin.ts (real service); pnpm dev:api (mock-backed dev server)", "status": "unverified" },
-    "test": { "cmd": "pnpm typecheck && pnpm lint && pnpm test", "status": "unverified" },
-    "build": { "cmd": "pnpm build", "status": "unverified" },
-    "deploy": { "cmd": "", "status": "unverified" }
+    "install": {
+      "cmd": "pnpm install",
+      "status": "unverified"
+    },
+    "run": {
+      "cmd": "pnpm tsx packages/worker/src/bin.ts (real service); pnpm dev:api (mock-backed dev server)",
+      "status": "unverified"
+    },
+    "test": {
+      "cmd": "pnpm typecheck && pnpm lint && pnpm test",
+      "status": "unverified"
+    },
+    "build": {
+      "cmd": "pnpm build",
+      "status": "unverified"
+    },
+    "deploy": {
+      "cmd": "",
+      "status": "unverified"
+    }
   },
   "env_vars": [
-    { "name": "WALRUS_NETWORK", "purpose": "testnet or mainnet; must agree with relayer host and TATUM_NETWORK", "stored_in": "gitignored env file (.env, .env.testnet, .env.mainnet)", "required": true },
-    { "name": "WALRUS_RELAYER_URL", "purpose": "Walrus Memory relayer base URL", "stored_in": "gitignored env file", "required": true },
-    { "name": "WALRUS_ACCOUNT_ID", "purpose": "Walrus Memory account id", "stored_in": "gitignored env file", "required": true },
-    { "name": "WALRUS_DELEGATE_KEY", "purpose": "Delegate private key (secret)", "stored_in": "gitignored env file only", "required": true },
-    { "name": "BUIRY_ALLOW_MAINNET", "purpose": "Must be 1 to permit mainnet", "stored_in": "gitignored env file", "required": false },
-    { "name": "TATUM_API_KEY", "purpose": "Tatum gateway key (secret)", "stored_in": "gitignored env file; Tatum dashboard", "required": true },
-    { "name": "TATUM_NETWORK", "purpose": "Network for the Tatum gateway, no default", "stored_in": "gitignored env file", "required": true },
-    { "name": "TATUM_GRPC_ENDPOINT", "purpose": "host:port of the Tatum Sui gRPC endpoint", "stored_in": "gitignored env file", "required": false },
-    { "name": "DATABASE_URL", "purpose": "Postgres connection (secret)", "stored_in": "env file or host secret store", "required": true },
-    { "name": "BUIRY_SECRET_KEY", "purpose": "32+ byte key for token hashes, sessions, webhooks, sealed keys (secret)", "stored_in": "env file or host secret store; see docs/KEY_CUSTODY.md", "required": true },
-    { "name": "BUIRY_BASE_URL", "purpose": "Public URL of the server", "stored_in": "env file", "required": true },
-    { "name": "BUIRY_ALLOWED_ORIGINS", "purpose": "Origins allowed for cookie-authenticated writes", "stored_in": "env file", "required": true },
-    { "name": "BUIRY_MAILER", "purpose": "console (dev only), memory (tests) or SMTP", "stored_in": "env file", "required": false },
-    { "name": "SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASSWORD / SMTP_FROM", "purpose": "Sign-in email; password is secret", "stored_in": "env file or host secret store", "required": false },
-    { "name": "BUIRY_PREVIEW", "purpose": "Preview mode: testers bring their own Walrus accounts", "stored_in": "env file", "required": false },
-    { "name": "BUIRY_MANAGED_WORKSPACE_ID", "purpose": "The one workspace the shared managed account serves", "stored_in": "env file", "required": false },
-    { "name": "BUIRY_RENEWAL", "purpose": "on enables renewal by rewrite", "stored_in": "env file", "required": false },
-    { "name": "BUIRY_TRUSTED_PROXY_HOPS", "purpose": "Proxies appending to X-Forwarded-For", "stored_in": "env file", "required": false },
-    { "name": "DASHBOARD_DIR", "purpose": "Serve the built dashboard", "stored_in": "env file", "required": false },
-    { "name": "BYO_A_* / BYO_B_*", "purpose": "Two own-account sets for live isolation checks (contain secrets)", "stored_in": ".env.testnet or .env.mainnet", "required": false },
-    { "name": "GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET / GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET", "purpose": "OAuth sign-in", "stored_in": "env file", "required": false },
-    { "name": "BUIRY_API_URL / BUIRY_TOKEN", "purpose": "CLI and MCP client config; token is secret", "stored_in": "user's machine credentials file (0600)", "required": false }
+    {
+      "name": "WALRUS_NETWORK",
+      "purpose": "testnet or mainnet; must agree with relayer host and TATUM_NETWORK",
+      "stored_in": "gitignored env file (.env, .env.testnet, .env.mainnet)",
+      "required": true
+    },
+    {
+      "name": "WALRUS_RELAYER_URL",
+      "purpose": "Walrus Memory relayer base URL",
+      "stored_in": "gitignored env file",
+      "required": true
+    },
+    {
+      "name": "WALRUS_ACCOUNT_ID",
+      "purpose": "Walrus Memory account id",
+      "stored_in": "gitignored env file",
+      "required": true
+    },
+    {
+      "name": "WALRUS_DELEGATE_KEY",
+      "purpose": "Delegate private key (secret)",
+      "stored_in": "gitignored env file only",
+      "required": true
+    },
+    {
+      "name": "BUIRY_ALLOW_MAINNET",
+      "purpose": "Must be 1 to permit mainnet",
+      "stored_in": "gitignored env file",
+      "required": false
+    },
+    {
+      "name": "TATUM_API_KEY",
+      "purpose": "Tatum gateway key (secret)",
+      "stored_in": "gitignored env file; Tatum dashboard",
+      "required": true
+    },
+    {
+      "name": "TATUM_NETWORK",
+      "purpose": "Network for the Tatum gateway, no default",
+      "stored_in": "gitignored env file",
+      "required": true
+    },
+    {
+      "name": "TATUM_GRPC_ENDPOINT",
+      "purpose": "host:port of the Tatum Sui gRPC endpoint",
+      "stored_in": "gitignored env file",
+      "required": false
+    },
+    {
+      "name": "DATABASE_URL",
+      "purpose": "Postgres connection (secret)",
+      "stored_in": "env file or host secret store",
+      "required": true
+    },
+    {
+      "name": "BUIRY_SECRET_KEY",
+      "purpose": "32+ byte key for token hashes, sessions, webhooks, sealed keys (secret)",
+      "stored_in": "env file or host secret store; see docs/KEY_CUSTODY.md",
+      "required": true
+    },
+    {
+      "name": "BUIRY_BASE_URL",
+      "purpose": "Public URL of the server",
+      "stored_in": "env file",
+      "required": true
+    },
+    {
+      "name": "BUIRY_ALLOWED_ORIGINS",
+      "purpose": "Origins allowed for cookie-authenticated writes",
+      "stored_in": "env file",
+      "required": true
+    },
+    {
+      "name": "BUIRY_MAILER",
+      "purpose": "console (dev only), memory (tests) or SMTP",
+      "stored_in": "env file",
+      "required": false
+    },
+    {
+      "name": "SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASSWORD / SMTP_FROM",
+      "purpose": "Sign-in email; password is secret",
+      "stored_in": "env file or host secret store",
+      "required": false
+    },
+    {
+      "name": "BUIRY_PREVIEW",
+      "purpose": "Preview mode: testers bring their own Walrus accounts",
+      "stored_in": "env file",
+      "required": false
+    },
+    {
+      "name": "BUIRY_MANAGED_WORKSPACE_ID",
+      "purpose": "The one workspace the shared managed account serves",
+      "stored_in": "env file",
+      "required": false
+    },
+    {
+      "name": "BUIRY_RENEWAL",
+      "purpose": "on enables renewal by rewrite",
+      "stored_in": "env file",
+      "required": false
+    },
+    {
+      "name": "BUIRY_TRUSTED_PROXY_HOPS",
+      "purpose": "Proxies appending to X-Forwarded-For",
+      "stored_in": "env file",
+      "required": false
+    },
+    {
+      "name": "DASHBOARD_DIR",
+      "purpose": "Serve the built dashboard",
+      "stored_in": "env file",
+      "required": false
+    },
+    {
+      "name": "BYO_A_* / BYO_B_*",
+      "purpose": "Two own-account sets for live isolation checks (contain secrets)",
+      "stored_in": ".env.testnet or .env.mainnet",
+      "required": false
+    },
+    {
+      "name": "GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET / GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET",
+      "purpose": "OAuth sign-in",
+      "stored_in": "env file",
+      "required": false
+    },
+    {
+      "name": "BUIRY_API_URL / BUIRY_TOKEN",
+      "purpose": "CLI and MCP client config; token is secret",
+      "stored_in": "user's machine credentials file (0600)",
+      "required": false
+    }
   ],
   "git": {
     "is_repo": true,
     "branch": "main",
-    "last_commit": "dd4e836 artefact: refuse a dev tool only when no production package requires it (typescript is a production peer); behaviour tests",
-    "uncommitted_changes": [
-      "CLAUDE.md: appended the Checkpoint section",
-      "Checkpoint/: new handover files (this folder)"
-    ],
+    "last_commit": "9c9791c Checkpoint backup",
+    "uncommitted_changes": [],
     "backup": {
-      "repo_url": "",
-      "branch": "",
-      "commit": "",
-      "pushed_on": ""
+      "repo_url": "https://github.com/Benedict258/Buiryv2",
+      "branch": "main",
+      "commit": "9c9791c",
+      "pushed_on": "2026-12-09"
     }
   },
   "state": {
@@ -97,34 +243,172 @@
     ]
   },
   "decisions": [
-    { "decision": "Keep Walrus Memory as the storage layer", "reason": "Owner decision", "source": "stated" },
-    { "decision": "Keep Tatum behind one gateway, do not expand it, revisit after the prototype", "reason": "gRPC works, JSON-RPC does not, credit cost unmeasured", "source": "stated" },
-    { "decision": "Only a person can confirm a memory (BD44)", "reason": "Agents must not promote their own claims", "source": "stated" },
-    { "decision": "Network always explicit; relayer host, WALRUS_NETWORK and TATUM_NETWORK must agree (BD33)", "reason": "A27: .env said testnet while the relayer served mainnet", "source": "stated" },
-    { "decision": "Shared managed Walrus account serves one workspace; others bring their own (BD41, BD36)", "reason": "Relayer sees plaintext in managed mode; one delegate Seal session reaches every namespace (A26)", "source": "stated" },
-    { "decision": "Renewal by rewrite, off by default (BD37)", "reason": "Operator extension of blobs unconfirmed (A1)", "source": "stated" },
-    { "decision": "Licensing per package: Apache-2.0 for core, mcp, cli; others proprietary (BD1)", "reason": "Open client side, closed service side", "source": "stated" },
-    { "decision": "Microsoft Imagine Cup and Azure only after the prototype works", "reason": "Owner decision", "source": "stated" },
-    { "decision": "Oracle single VM as private-preview host", "reason": "Low cost for testers", "source": "inferred" }
+    {
+      "decision": "Keep Walrus Memory as the storage layer",
+      "reason": "Owner decision",
+      "source": "stated"
+    },
+    {
+      "decision": "Keep Tatum behind one gateway, do not expand it, revisit after the prototype",
+      "reason": "gRPC works, JSON-RPC does not, credit cost unmeasured",
+      "source": "stated"
+    },
+    {
+      "decision": "Only a person can confirm a memory (BD44)",
+      "reason": "Agents must not promote their own claims",
+      "source": "stated"
+    },
+    {
+      "decision": "Network always explicit; relayer host, WALRUS_NETWORK and TATUM_NETWORK must agree (BD33)",
+      "reason": "A27: .env said testnet while the relayer served mainnet",
+      "source": "stated"
+    },
+    {
+      "decision": "Shared managed Walrus account serves one workspace; others bring their own (BD41, BD36)",
+      "reason": "Relayer sees plaintext in managed mode; one delegate Seal session reaches every namespace (A26)",
+      "source": "stated"
+    },
+    {
+      "decision": "Renewal by rewrite, off by default (BD37)",
+      "reason": "Operator extension of blobs unconfirmed (A1)",
+      "source": "stated"
+    },
+    {
+      "decision": "Licensing per package: Apache-2.0 for core, mcp, cli; others proprietary (BD1)",
+      "reason": "Open client side, closed service side",
+      "source": "stated"
+    },
+    {
+      "decision": "Microsoft Imagine Cup and Azure only after the prototype works",
+      "reason": "Owner decision",
+      "source": "stated"
+    },
+    {
+      "decision": "Oracle single VM as private-preview host",
+      "reason": "Low cost for testers",
+      "source": "inferred"
+    }
   ],
   "open_tasks": [
-    { "id": 1, "task": "Rotate keys once pasted into chat (Tatum first, Walrus delegates later)", "area": "Tatum and Walrus dashboards, env files, docs/KEY_CUSTODY.md", "priority": "high", "done_when": "New keys in env files, old revoked, preflight and L-W1 pass" },
-    { "id": 2, "task": "Choose and set up the preview host (Oracle VM or AWS)", "area": "infra/oracle, infra/aws", "priority": "high", "done_when": "smoke-deploy passes against the live URL and a scheduled backup appears off-box" },
-    { "id": 3, "task": "Run the 26-item Oracle pre-go-live checklist", "area": "docs/DEPLOY_ORACLE.md section 9", "priority": "high", "done_when": "Every item marked PASS or FAIL with a date" },
-    { "id": 4, "task": "Restore drill on the deployed stack", "area": "docs/OPERATIONS.md, scripts/backup", "priority": "high", "done_when": "Restored copy passes buiry doctor and lists a known blob id" },
-    { "id": 5, "task": "Token expiry migration dry run (L-TOK1)", "area": "scripts/real-pg/token-expiry.ts", "priority": "medium", "done_when": "Dry run output sent to owner; apply only on owner's go" },
-    { "id": 6, "task": "SMTP account and one live sign-in email (L-M1)", "area": "packages/api mailer", "priority": "medium", "done_when": "Email arrives and link works once" },
-    { "id": 7, "task": "Three passing isolation runs (1 of 3 on mainnet; testnet failed)", "area": "scripts/live/byo-isolation.ts, docs/LIVE_PROOF.md", "priority": "medium", "done_when": "3 runs pass I1 to I4 on the chosen network" },
-    { "id": 8, "task": "Handoff proof (L-PROOF1) and own-account check (L-BYO1)", "area": "scripts/live/handoff-proof.ts, scripts/byo-live.ts", "priority": "medium", "done_when": "Both print PASS on a recorded run" },
-    { "id": 9, "task": "Calibrate the 0.2 lexical recall cutoff (A30)", "area": "packages/storage/src/recall.ts", "priority": "medium", "done_when": "Cutoff confirmed or changed with a recorded decision" },
-    { "id": 10, "task": "Tatum keep-or-move decision from real credit usage (A9)", "area": "packages/chain, HANDOFF.md s9", "priority": "medium", "done_when": "Decision recorded in docs/DECISIONS.md" },
-    { "id": 11, "task": "Close open security items (shared rate-limit store, API token default expiry, least-privilege DB user)", "area": "docs/SECURITY_REVIEW.md", "priority": "medium", "done_when": "Each fixed or accepted in writing" },
-    { "id": 12, "task": "Investigate the failing backup test on Windows and finish a full test run", "area": "scripts/backup/backup.test.ts", "priority": "medium", "done_when": "Full pnpm test completes and the result is recorded" },
-    { "id": 13, "task": "Publish packages under confirmed names after legal re-read of LICENSE", "area": "release.json, LICENSE, scripts/release", "priority": "low", "done_when": "pnpm release:smoke passes against registry versions" },
-    { "id": 14, "task": "Cursor and Codex behaviour runs; OAuth apps", "area": "docs/BEHAVIOUR.md, packages/api/src/auth", "priority": "low", "done_when": "Recorded runs" },
-    { "id": 15, "task": "Build re-indexing from Walrus after database loss", "area": "docs/OPERATIONS.md, packages/storage", "priority": "low", "done_when": "Design, implementation and test exist" },
-    { "id": 16, "task": "Delete local tag backup-before-author-rewrite after the owner confirms history", "area": "local git", "priority": "low", "done_when": "Tag removed" },
-    { "id": 17, "task": "Mainnet cutover, last", "area": "HANDOFF.md s10", "priority": "low", "done_when": "Checklist item 7 in HANDOFF.md s10 complete" }
+    {
+      "id": 1,
+      "task": "Rotate keys once pasted into chat (Tatum first, Walrus delegates later)",
+      "area": "Tatum and Walrus dashboards, env files, docs/KEY_CUSTODY.md",
+      "priority": "high",
+      "done_when": "New keys in env files, old revoked, preflight and L-W1 pass"
+    },
+    {
+      "id": 2,
+      "task": "Choose and set up the preview host (Oracle VM or AWS)",
+      "area": "infra/oracle, infra/aws",
+      "priority": "high",
+      "done_when": "smoke-deploy passes against the live URL and a scheduled backup appears off-box"
+    },
+    {
+      "id": 3,
+      "task": "Run the 26-item Oracle pre-go-live checklist",
+      "area": "docs/DEPLOY_ORACLE.md section 9",
+      "priority": "high",
+      "done_when": "Every item marked PASS or FAIL with a date"
+    },
+    {
+      "id": 4,
+      "task": "Restore drill on the deployed stack",
+      "area": "docs/OPERATIONS.md, scripts/backup",
+      "priority": "high",
+      "done_when": "Restored copy passes buiry doctor and lists a known blob id"
+    },
+    {
+      "id": 5,
+      "task": "Token expiry migration dry run (L-TOK1)",
+      "area": "scripts/real-pg/token-expiry.ts",
+      "priority": "medium",
+      "done_when": "Dry run output sent to owner; apply only on owner's go"
+    },
+    {
+      "id": 6,
+      "task": "SMTP account and one live sign-in email (L-M1)",
+      "area": "packages/api mailer",
+      "priority": "medium",
+      "done_when": "Email arrives and link works once"
+    },
+    {
+      "id": 7,
+      "task": "Three passing isolation runs (1 of 3 on mainnet; testnet failed)",
+      "area": "scripts/live/byo-isolation.ts, docs/LIVE_PROOF.md",
+      "priority": "medium",
+      "done_when": "3 runs pass I1 to I4 on the chosen network"
+    },
+    {
+      "id": 8,
+      "task": "Handoff proof (L-PROOF1) and own-account check (L-BYO1)",
+      "area": "scripts/live/handoff-proof.ts, scripts/byo-live.ts",
+      "priority": "medium",
+      "done_when": "Both print PASS on a recorded run"
+    },
+    {
+      "id": 9,
+      "task": "Calibrate the 0.2 lexical recall cutoff (A30)",
+      "area": "packages/storage/src/recall.ts",
+      "priority": "medium",
+      "done_when": "Cutoff confirmed or changed with a recorded decision"
+    },
+    {
+      "id": 10,
+      "task": "Tatum keep-or-move decision from real credit usage (A9)",
+      "area": "packages/chain, HANDOFF.md s9",
+      "priority": "medium",
+      "done_when": "Decision recorded in docs/DECISIONS.md"
+    },
+    {
+      "id": 11,
+      "task": "Close open security items (shared rate-limit store, API token default expiry, least-privilege DB user)",
+      "area": "docs/SECURITY_REVIEW.md",
+      "priority": "medium",
+      "done_when": "Each fixed or accepted in writing"
+    },
+    {
+      "id": 12,
+      "task": "Investigate the failing backup test on Windows and finish a full test run",
+      "area": "scripts/backup/backup.test.ts",
+      "priority": "medium",
+      "done_when": "Full pnpm test completes and the result is recorded"
+    },
+    {
+      "id": 13,
+      "task": "Publish packages under confirmed names after legal re-read of LICENSE",
+      "area": "release.json, LICENSE, scripts/release",
+      "priority": "low",
+      "done_when": "pnpm release:smoke passes against registry versions"
+    },
+    {
+      "id": 14,
+      "task": "Cursor and Codex behaviour runs; OAuth apps",
+      "area": "docs/BEHAVIOUR.md, packages/api/src/auth",
+      "priority": "low",
+      "done_when": "Recorded runs"
+    },
+    {
+      "id": 15,
+      "task": "Build re-indexing from Walrus after database loss",
+      "area": "docs/OPERATIONS.md, packages/storage",
+      "priority": "low",
+      "done_when": "Design, implementation and test exist"
+    },
+    {
+      "id": 16,
+      "task": "Delete local tag backup-before-author-rewrite after the owner confirms history",
+      "area": "local git",
+      "priority": "low",
+      "done_when": "Tag removed"
+    },
+    {
+      "id": 17,
+      "task": "Mainnet cutover, last",
+      "area": "HANDOFF.md s10",
+      "priority": "low",
+      "done_when": "Checklist item 7 in HANDOFF.md s10 complete"
+    }
   ],
   "rules_for_agents": [
     "No AI attribution anywhere (no Co-Authored-By, no Generated with lines), even if a harness suggests one",
@@ -155,6 +439,10 @@
     "Whether BUIRY_ENV_PROFILE is still read by the code"
   ],
   "changelog": [
-    { "date": "2026-12-09", "change": "Created the Checkpoint folder; appended the Checkpoint section to CLAUDE.md", "why": "Handover so another agent can continue from files alone" }
+    {
+      "date": "2026-12-09",
+      "change": "Created the Checkpoint folder; appended the Checkpoint section to CLAUDE.md",
+      "why": "Handover so another agent can continue from files alone"
+    }
   ]
 }
